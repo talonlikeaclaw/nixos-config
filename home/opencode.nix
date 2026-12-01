@@ -68,7 +68,7 @@
 
   xdg.configFile."opencode/package.json".text = builtins.toJSON {
     dependencies = {
-      "@opencode-ai/plugin" = "1.19.5";
+      "@opencode-ai/plugin" = "1.19.6";
     };
   };
 
