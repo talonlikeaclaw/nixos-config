@@ -35,8 +35,8 @@ in
       ]
     }:$PATH"
 
-    run ${herdrPackage}/bin/herdr plugin install smarzban/herdr-file-viewer --ref v1.18.0 --yes
-    run ${herdrPackage}/bin/herdr plugin install lmilojevicc/herdr-splits.nvim --ref v0.5.3 --yes
-    run ${herdrPackage}/bin/herdr plugin install fullerzz/herdr-plugin-sesh --ref v0.17.0 --yes
+    run ${herdrPackage}/bin/herdr plugin install smarzban/herdr-file-viewer --ref v2.0.0 --yes
+    run ${herdrPackage}/bin/herdr plugin install lmilojevicc/herdr-splits.nvim --ref v0.5.4 --yes
+    run ${herdrPackage}/bin/herdr plugin install fullerzz/herdr-plugin-sesh --ref v0.18.1 --yes
   '';
 }

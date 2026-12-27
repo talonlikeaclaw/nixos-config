@@ -3,23 +3,27 @@
 let
   little-coder = pkgs.buildNpmPackage {
     pname = "little-coder";
-    version = "1.20.0";
+    version = "1.21.0";
 
     src = pkgs.fetchFromGitHub {
       owner = "itayinbarr";
       repo = "little-coder";
-      rev = "v1.20.0";
-      hash = "sha256-s7i52FF8pYE/8YLKtkWiCJNC12oqgeH2dhZEQr6jqoI=";
+      rev = "v1.21.0";
+      hash = "sha256-3UV54BaieqIFEGcqa/Kjrlx+81FIysW/QX3Y039iDJY=";
     };
 
     dontNpmBuild = true;
     npmDepsFetcherVersion = 2;
-    npmDepsHash = "sha256-kjkWj5G8jV6n5s8t0688uuL3Nkai5Ss6ryfKUmJ26vA=";
+    npmDepsHash = "sha256-xWf7Mp5PcDQ84ORStllpmKgJPDQUcq70RlIfl75Jcc4=";
 
     installPhase = ''
       runHook preInstall
-      npm pack --ignore-scripts
-      npm install -g --offline --prefix "$out" little-coder-*.tgz
+      # Installing from a packed tarball drops the package-local
+      # node-domexception file override, so ship the source tree with its
+      # prefetched node_modules instead.
+      mkdir -p "$out/lib/node_modules/little-coder" "$out/bin"
+      cp -a . "$out/lib/node_modules/little-coder/"
+      ln -s "$out/lib/node_modules/little-coder/bin/little-coder.mjs" "$out/bin/little-coder"
       runHook postInstall
     '';
   };
